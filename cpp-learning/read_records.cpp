@@ -38,6 +38,18 @@ int max_minutes
     }
     return  max;
 }
+bool add_record(
+    std::vector<Record>& records,
+    const std::string& subject,
+    int minutes
+){  if(!(subject.empty())&&minutes>0){
+    Record record={subject,minutes};
+    records.push_back(record);
+    return true;
+}else{
+    return false;
+}
+}
 int main(){
     std::vector<Record> records =
     load_records("build/records_export.txt");
@@ -50,4 +62,9 @@ int main(){
 
     std::cout << "Max minutes: "
           << max_minutes(records) << "\n";
+    std::vector<Record> test_records;
+    bool first = add_record(test_records, "cpp", 30);
+    bool second = add_record(test_records, "math", 0);
+    bool third = add_record(test_records, "", 45);
+    std::cout<<first<<second<<third<<"\n"<<test_records.size();
 }
