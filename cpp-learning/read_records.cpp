@@ -6,6 +6,11 @@ struct Record{
     std::string subject;
     int minutes;
 };
+bool add_record(
+    std::vector<Record>& records,
+    const std::string& subject,
+    int minutes
+);
 std::vector<Record> load_records
 (const std::string& filename){
     std::vector<Record> records;
@@ -16,7 +21,12 @@ std::vector<Record> load_records
     }
     Record r{"",0};
     while(f>>r.subject>>r.minutes){
-        records.push_back(r);
+        if(add_record(records,r.subject,r.minutes)){
+            continue;
+        }else{
+            std::cout<<"illegal: "<<r.subject<< ": "<<r.minutes<<"\n";
+            continue;
+        }
     }
     return records;
 }
@@ -52,7 +62,7 @@ bool add_record(
 }
 int main(){
     std::vector<Record> records =
-    load_records("build/records_export.txt");
+    load_records("build/records_test.txt");
     for(const Record& r:records){
         std::cout<<r.subject<<" "<<r.minutes<<"mins\n";
     }
