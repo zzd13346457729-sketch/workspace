@@ -2,6 +2,7 @@
 #include <string>
 #include<vector>
 #include<fstream>
+#include<sstream>
 struct Record{
     std::string subject;
     int minutes;
@@ -19,8 +20,14 @@ std::vector<Record> load_records
         std::cout<<"Can not open file.\n";
         return records;
     }
-    Record r{"",0};
-    while(f>>r.subject>>r.minutes){
+    std::string line;
+    while(std::getline(f,line)){
+        Record r{"", 0};
+        std::istringstream row(line);
+        if(!(row>>r.subject>>r.minutes)){
+            std::cout<<"Invalid format: "<<line<<"\n";
+            continue;
+        }
         if(add_record(records,r.subject,r.minutes)){
             continue;
         }else{
