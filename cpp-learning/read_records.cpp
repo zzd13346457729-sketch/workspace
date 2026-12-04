@@ -21,17 +21,26 @@ std::vector<Record> load_records
         return records;
     }
     std::string line;
+    int line_number = 0;
     while(std::getline(f,line)){
         Record r{"", 0};
+        line_number+=1;
         std::istringstream row(line);
         if(!(row>>r.subject>>r.minutes)){
-            std::cout<<"Invalid format: "<<line<<"\n";
+            std::cout<<"Invalid format at line "<<line_number<<": "<<line<<"\n";
             continue;
+        }else{
+            std::string extra;
+            if(row>>extra){
+                std::cout<<"Invalid format at line "<<line_number<<": "<<line<<"\n";
+                continue;
+            }
         }
         if(add_record(records,r.subject,r.minutes)){
             continue;
         }else{
-            std::cout<<"illegal: "<<r.subject<< ": "<<r.minutes<<"\n";
+            std::cout << "Illegal value at line "
+          << line_number << ": " << line << "\n";
             continue;
         }
     }
